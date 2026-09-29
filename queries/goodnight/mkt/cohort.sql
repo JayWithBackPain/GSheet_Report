@@ -1,6 +1,6 @@
 WITH RECURSIVE
     report_config AS (
-        SELECT DATEADD(month, -7, DATE_TRUNC('month', CURRENT_DATE))::DATE AS base_start_dt
+        SELECT DATEADD(month, -10, DATE_TRUNC('month', CURRENT_DATE))::DATE AS base_start_dt
     ),
     calendar(dt) AS (
         SELECT DATEADD(month, -3, DATE_TRUNC('month', CURRENT_DATE))::DATE as dt

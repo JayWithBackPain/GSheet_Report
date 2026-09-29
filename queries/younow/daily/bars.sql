@@ -4,13 +4,15 @@ with mysource as (
         bt.userid,
         case when ud.locale in ('en','es','me') then ud.locale else 'Others' end as locale,
         case when ud.country in ('US','CA') then true else false end as is_na,
-        product_name||'-'||product_currency||' paid' as item,
-        case when cost > 0 then 'paid' else 'free' end as is_paid,
-        sum(bars) as total_bars
-    from datamart_bar_transactions bt
+        sp.name as item,
+        case when amountdollars > 0 then 'paid' else 'free' end as is_paid,
+        sum(amountbars) as total_bars
+    from store_transaction bt
              left join users_data ud on bt.userid = ud.userid
-    where bt.datecreated >= current_date- 10
-      and product_name not in ('Games Free Bars Reward','Games Paid Bars Reward')
+             left join  store_product sp on bt.productid = sp.id
+    where bt.datecreated >= current_date - 10
+      and sp.name not in ('Games Free Bars Reward','Games Paid Bars Reward')
+      and bt.status in ('AUTHORIZED','COMPLETED')
     group by 1,2,3,4,5,6
 ),
      global_agg as (

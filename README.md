@@ -145,7 +145,7 @@ GSheet_Report/
 │   └── younow/
 │       └── daily/
 │           ├── payers.sql
-│           └── revenue.sql
+│           └── bars.sql
 ├── go.mod                   # Go 模組定義
 ├── go.sum                   # 依賴版本鎖定
 ├── deploy.sh                # 部署腳本（依產品執行）
