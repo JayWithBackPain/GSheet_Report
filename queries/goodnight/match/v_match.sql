@@ -39,5 +39,5 @@ SELECT
 FROM fact.match_record mr
 	     LEFT JOIN prod_pg_users ppu
 	               ON mr.user_id = ppu.id
-WHERE mr.join_time >= DATE_TRUNC('month', DATEADD(month, -3, CURRENT_DATE))::DATE
+WHERE mr.join_time >= DATE_TRUNC('month', DATEADD(month, -6, CURRENT_DATE))::DATE
 GROUP BY 1;

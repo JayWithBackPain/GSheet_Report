@@ -16,5 +16,5 @@ from fact.catnip_generate cg
 	               on cg.receiver_id = fc.uid
 	     left join currency_records cr
 	               on date_trunc('month',timestamp_tw) = cr.currency_month
-where timestamp_tw >= DATE_TRUNC('month', DATEADD(month, -3, CURRENT_DATE))::DATE
+where timestamp_tw >= DATE_TRUNC('month', DATEADD(month, -6, CURRENT_DATE))::DATE
 group by 1,2

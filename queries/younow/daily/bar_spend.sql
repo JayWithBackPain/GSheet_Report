@@ -155,7 +155,13 @@ union all
 select date_trunc('day', datecreated) as dt, userid, 0 as total_bars, -1*totaldiamonds::float/10000 as total_diamonds, 'badge' as spent_type
 from diamond_transactions
 where datecreated >= current_date - 10
-  and type = 'BADGE_PURCHASE'
+  and type in ('BADGE_PURCHASE')
+  and status = 'COMPLETED'
+union all
+select date_trunc('day', datecreated) as dt, userid, 0 as total_bars, -1*totaldiamonds::float/10000 as total_diamonds, 'boost' as spent_type
+from diamond_transactions
+where datecreated >= current_date - 10
+  and type in ('TRENDING_BOOST_PURCHASE')
   and status = 'COMPLETED'
     ),
     spend_src as (
@@ -174,7 +180,8 @@ select
     sum(combined.total_bars * rr.daily_ratio) as total_spent,
     sum(case when combined.spent_type = 'gift' then combined.total_bars * rr.daily_ratio else 0 end) as total_gift_spent,
     sum(case when combined.spent_type = 'badge' then combined.total_bars * rr.daily_ratio else 0 end) as total_badge_spent,
-    sum(case when combined.spent_type = 'badge' then combined.total_diamonds else 0 end) as total_badge_spent_internal
+    sum(case when combined.spent_type = 'badge' then combined.total_diamonds else 0 end) as total_badge_spent_internal,
+    sum(case when combined.spent_type = 'boost' then combined.total_diamonds else 0 end) as total_trending_spent_internal
 from spend_combined combined
     left join producers_ranks cl on combined.dt = cl.dt and combined.userid = cl.userid
     left join users_data ud on combined.userid = ud.userid
@@ -188,6 +195,7 @@ select
     sum(total_gift_spent) as total_gift_spent,
     sum(total_badge_spent) as total_badge_spent,
     sum(total_badge_spent_internal) as total_badge_spent_internal,
+    sum(total_trending_spent_internal) as total_trending_spent_internal,
     sum(case when crown_tier = 'golden crown' then total_spent else 0 end) as g_spent,
     sum(case when crown_tier = 'titanium crown' then total_spent else 0 end) as t_spent,
     sum(case when crown_tier = 'platinum crown' then total_spent else 0 end) as p_spent,
@@ -197,7 +205,7 @@ from spend_src group by 1
 union all
 select
     dt, 'na' as region,
-    sum(total_spent), sum(total_gift_spent), sum(total_badge_spent), sum(total_badge_spent_internal),
+    sum(total_spent), sum(total_gift_spent), sum(total_badge_spent), sum(total_badge_spent_internal),sum(total_trending_spent_internal),
     sum(case when crown_tier = 'golden crown' then total_spent else 0 end),
     sum(case when crown_tier = 'titanium crown' then total_spent else 0 end),
     sum(case when crown_tier = 'platinum crown' then total_spent else 0 end),
@@ -207,7 +215,7 @@ from spend_src where is_na group by 1
 union all
 select
     dt, locale as region,
-    sum(total_spent), sum(total_gift_spent), sum(total_badge_spent), sum(total_badge_spent_internal),
+    sum(total_spent), sum(total_gift_spent), sum(total_badge_spent), sum(total_badge_spent_internal),sum(total_trending_spent_internal),
     sum(case when crown_tier = 'golden crown' then total_spent else 0 end),
     sum(case when crown_tier = 'titanium crown' then total_spent else 0 end),
     sum(case when crown_tier = 'platinum crown' then total_spent else 0 end),
@@ -234,6 +242,7 @@ select
     sp.total_gift_spent,
     sp.total_badge_spent,
     sp.total_badge_spent_internal,
+    sp.total_trending_spent_internal,
     sp.g_spent,
     sp.t_spent,
     sp.p_spent,
