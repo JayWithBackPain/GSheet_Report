@@ -89,7 +89,7 @@ func main() {
 
 	log.Println("Running in local environment")
 
-	testRequest, _ := json.Marshal(LambdaRequest{Product: "younow", Report: "source" +
+	testRequest, _ := json.Marshal(LambdaRequest{Product: "goodnight", Report: "report_v2_passed" +
 		""})
 
 	response, err := Handler(context.Background(), testRequest)

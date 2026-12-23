@@ -138,7 +138,7 @@ group by 1,2
 select date_trunc('day', datecreated) as dt, fromuserid as userid, amountbars as total_bars, 0 as total_diamonds, 'gift' as spent_type
 from public.goodie_transaction
 where datecreated >= current_date - 10
-  and status in ('DELIVERED','FRAUD')
+  and status in ('DELIVERED')
   and amountbars <> 0
   and objecttype <> 'SPIN_FREE'
   and touserid not in (60774865,60080959)

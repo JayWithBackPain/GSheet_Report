@@ -33,7 +33,7 @@ func findStartColumn(GSheetService *sheets.Service, req SheetConfig, minDate tim
 	}
 
 	// 從指定儲存格開始往右搜尋到 ZZ（可以根據需要調整終點欄位）
-	searchRange := fmt.Sprintf("%s!%s%d:ZZ%d", req.SheetName, columnLetter, rowNumber, rowNumber)
+	searchRange := fmt.Sprintf("%s!%s%d:ZZZ%d", req.SheetName, columnLetter, rowNumber, rowNumber)
 	searchResult, err := GSheetService.Spreadsheets.Values.Get(req.SpreadSheetID, searchRange).Do()
 	if err != nil {
 		return 0, 0, fmt.Errorf("failed to get search range: %v", err)
@@ -117,7 +117,7 @@ func WriteTargetDateData(SQLKey string, req SheetConfig, QueryResults []map[stri
 	log.Printf("Sheet %q has %d columns", req.SheetName, sheetMaxCol)
 
 	// 讀取 Google Sheet 上的日期欄位（使用動態行號）
-	dateRowRange := fmt.Sprintf("%s!%s%d:zz%d", req.SheetName, sys.ColumnIndexToLetter(d2ColumnIndex), dateRowNumber, dateRowNumber)
+	dateRowRange := fmt.Sprintf("%s!%s%d:zzz%d", req.SheetName, sys.ColumnIndexToLetter(d2ColumnIndex), dateRowNumber, dateRowNumber)
 	dateRow, err := GSheetService.Spreadsheets.Values.Get(req.SpreadSheetID, dateRowRange).Do()
 
 	if err != nil || len(dateRow.Values) == 0 {
